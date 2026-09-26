@@ -15,10 +15,8 @@ MonoBehaviour:
   hexName: Plain
   type: 4
   terrainSprites:
-  - {fileID: 21300000, guid: 242f9e2d40993184b86a5f6612cdf9ff, type: 3}
-  - {fileID: 21300000, guid: 733ea32d1552bf14b89d26e88f4afe86, type: 3}
-  - {fileID: 21300000, guid: 9c01e0b6f0d489945aaed9fa35a602d8, type: 3}
-  - {fileID: 21300000, guid: 348aaecda7dc730409a47ee97507de4b, type: 3}
-  forestSprites: []
+  - {fileID: 21300000, guid: 52bb7c574d5a12448813fb572e4b62e6, type: 3}
+  forestSprites:
+  - {fileID: 21300000, guid: 2131c913b67c13242aeb7bdc482878d5, type: 3}
   resourceYield: 
   moveCost: 1

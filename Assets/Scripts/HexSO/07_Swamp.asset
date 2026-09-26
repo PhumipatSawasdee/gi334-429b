@@ -15,10 +15,8 @@ MonoBehaviour:
   hexName: Swamp
   type: 7
   terrainSprites:
-  - {fileID: 21300000, guid: 494a1e112ab821740ad5508b752fb953, type: 3}
-  - {fileID: 21300000, guid: 8b4a8f0fde8face4b90d1592642aab06, type: 3}
-  - {fileID: 21300000, guid: fc8ac03c4cff83d46ae3218fb3399bd2, type: 3}
-  - {fileID: 21300000, guid: c48dac4606330dd45822c246c3421aef, type: 3}
-  forestSprites: []
+  - {fileID: 21300000, guid: a6635da77cebb544aada2dfb877b8d4a, type: 3}
+  forestSprites:
+  - {fileID: 21300000, guid: 101b6d4adf0d0944ab795f5483b3e2b4, type: 3}
   resourceYield: 
   moveCost: 1

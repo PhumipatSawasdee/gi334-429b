@@ -15,14 +15,8 @@ MonoBehaviour:
   hexName: Tundra
   type: 5
   terrainSprites:
-  - {fileID: 21300000, guid: 287398353e291dc49b41b3a8c9fc68b0, type: 3}
-  - {fileID: 21300000, guid: 92e9b8d12c2b3cf409874d0c5d862b26, type: 3}
-  - {fileID: 21300000, guid: 703d03304b902d2409e05058fb241b97, type: 3}
-  - {fileID: 21300000, guid: 142c8b443c69b7d4a85fa09583bf9b8b, type: 3}
+  - {fileID: 21300000, guid: b47da62254c59224f84fb6ed31a53d4d, type: 3}
   forestSprites:
-  - {fileID: 21300000, guid: 9abe58259b12c274385553b94ca3b706, type: 3}
-  - {fileID: 21300000, guid: fad09dbc7076adf4db4b4ae1aff1139c, type: 3}
-  - {fileID: 21300000, guid: 4cf49ef0171fa014c93cd8ee9fa5b070, type: 3}
-  - {fileID: 21300000, guid: beeeac2b04c45d141930d1ecbab37f33, type: 3}
+  - {fileID: 21300000, guid: a455c892393c2fc4d96ee9d09fe91713, type: 3}
   resourceYield: 
   moveCost: 0

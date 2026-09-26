@@ -15,14 +15,8 @@ MonoBehaviour:
   hexName: Savanna
   type: 3
   terrainSprites:
-  - {fileID: 21300000, guid: 6dbf47c59702d4443817ade9b4f231ce, type: 3}
-  - {fileID: 21300000, guid: 978103513bb1fa440bbfbbc2263ec84e, type: 3}
-  - {fileID: 21300000, guid: 74c27463e46f2424a8100837c9619aad, type: 3}
-  - {fileID: 21300000, guid: f9c24b3bd04d87b4b924b826857027d7, type: 3}
+  - {fileID: 21300000, guid: aadce48dc7971494c8475e179cb6ce96, type: 3}
   forestSprites:
-  - {fileID: 21300000, guid: 8e51ad6d190908b479914db1e5c1963d, type: 3}
-  - {fileID: 21300000, guid: bb1ac7988f0b60e47af493108c4a5a5a, type: 3}
-  - {fileID: 21300000, guid: a6921e02fef50354eb2569f9b3de4226, type: 3}
-  - {fileID: 21300000, guid: a3026e4ecc6a458498ee773d281a745c, type: 3}
+  - {fileID: 21300000, guid: ed22bd181d884684fa600ecc0608b37d, type: 3}
   resourceYield: 
   moveCost: 1

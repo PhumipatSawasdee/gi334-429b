@@ -15,10 +15,7 @@ MonoBehaviour:
   hexName: Arctic
   type: 8
   terrainSprites:
-  - {fileID: 21300000, guid: c03d7b7abe5f59f4291f0920a780f088, type: 3}
-  - {fileID: 21300000, guid: e687450362cef744684faaf8d4a7032d, type: 3}
-  - {fileID: 21300000, guid: 83733db5e78b0a8478114b45c4a54f31, type: 3}
-  - {fileID: 21300000, guid: 15b02911c45836a4b8a8c152ba4efb0a, type: 3}
+  - {fileID: 21300000, guid: ca3a0884052863e4eb2de75d07997d84, type: 3}
   forestSprites: []
   resourceYield: 
   moveCost: 1
