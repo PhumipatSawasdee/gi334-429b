@@ -36,6 +36,11 @@ public class CameraController : MonoBehaviour
         ZoomInOut();
     }
 
+    public void MoveCamera(Vector3 pos)
+    {
+        transform.position = new Vector3(pos.x, pos.y, -10f);
+    }
+
     public void MoveByKB()
     {
         moveValue = moveAction.ReadValue<Vector2>();

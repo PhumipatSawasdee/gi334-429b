@@ -44,6 +44,9 @@ TagManager:
   - name: Terrain
     uniqueID: 995318015
     locked: 0
+  - name: Unit
+    uniqueID: 2192592681
+    locked: 0
   - name: FogOfWar
     uniqueID: 2573461207
     locked: 0

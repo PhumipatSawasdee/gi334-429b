@@ -178,6 +178,31 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e56814254895ff44aa614f54b45f0995, type: 2}
   - {fileID: 11400000, guid: 1234d288ad6d6654b8976bfc65145196, type: 2}
   - {fileID: 11400000, guid: 588c9ee93fd87e141ae4a051ce3631ce, type: 2}
+  landUnitPrefab: {fileID: 7898132589406681553, guid: dc378e38dadb94c4a94f439674910586, type: 3}
+  navalUnitPrefab: {fileID: 7898132589406681553, guid: 5f16ba62a2f26604b860be44287e3cfc, type: 3}
+  townPrefab: {fileID: 0}
+  landUnitData:
+  - {fileID: 11400000, guid: 54c0d4f55bdd05d4889a3506687bc0e8, type: 2}
+  - {fileID: 11400000, guid: 0fea38d0fb407ff4798cd303240db32d, type: 2}
+  - {fileID: 11400000, guid: 342a571a21d5b6843bb9eac3bd2c5057, type: 2}
+  - {fileID: 11400000, guid: 51077a5ba41d93b48aa2d9d7155b5ed8, type: 2}
+  - {fileID: 11400000, guid: 9152560d4768aaf4389944c5b22a54c2, type: 2}
+  - {fileID: 11400000, guid: 0da45e5f2cc6a7f4598e8411bac6ba2f, type: 2}
+  - {fileID: 11400000, guid: 85b7116762bbc1947af6a856b522cb88, type: 2}
+  - {fileID: 11400000, guid: 48c2ce14038b8944b9d854c0ebc8f506, type: 2}
+  - {fileID: 11400000, guid: 0d49e2de35b7b84489805522e6a069a3, type: 2}
+  - {fileID: 11400000, guid: d18de588c7e901b46aa667edafb82054, type: 2}
+  - {fileID: 11400000, guid: 0831d248d990cdd4babdf45ff341cbd5, type: 2}
+  - {fileID: 11400000, guid: 4b1f8769b1f172a4588d4da426ebd7f8, type: 2}
+  navalUnitData:
+  - {fileID: 11400000, guid: 06dc080975818d74fb02fc99639f7317, type: 2}
+  - {fileID: 11400000, guid: 2f313db952b64a842a5148d1bd852db0, type: 2}
+  - {fileID: 11400000, guid: 2e41df129927f3e409b354260ca5f21b, type: 2}
+  - {fileID: 11400000, guid: 9c2e1683377f1c84ebc369299d160b5b, type: 2}
+  - {fileID: 11400000, guid: e950454f99fdae9438aa71834b66bddd, type: 2}
+  - {fileID: 11400000, guid: 3c9ea69d849e9a44f8d074efc5c0d269, type: 2}
+  curUnit: {fileID: 0}
+  curAiUnit: {fileID: 0}
 --- !u!4 &161891558
 Transform:
   m_ObjectHideFlags: 0
@@ -242,6 +267,7 @@ GameObject:
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
+  - component: {fileID: 519420034}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -382,6 +408,22 @@ MonoBehaviour:
   moveSpeed: 10
   zoomSpeed: 5
   zoomModifier: 0
+--- !u!114 &519420034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56666c5a40171f54783dd416a44f42bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.Physics2DRaycaster
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_MaxRayIntersections: 0
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,7 +465,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000ff58533bd7e66399751b45d4
+  m_ApplyToSortingLayers: 00000000ff58533bd7e66399751b45d4294fb082
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
