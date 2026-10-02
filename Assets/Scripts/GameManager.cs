@@ -96,6 +96,10 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private int nativeTownNum;
 
+    [SerializeField]
+    private Town curTown;
+    public Town CurTown { get { return curTown; } set { curTown = value; } }
+
     public static GameManager instance;
 
     void Awake()
@@ -426,6 +430,9 @@ public class GameManager : MonoBehaviour
         faction.Towns.Add(town);
 
         curHex.HasTown = true;
+        curHex.Town = town;
+
+        curTown = town;
     }
 
     private void GenerateAllNativeTowns()
@@ -472,7 +479,9 @@ public class GameManager : MonoBehaviour
         {
             foreach (Town town in factions[i].Towns)
             {
-                GenerateLandUnit(factions[i], town.CurHex, 4, false); //Tropical Indian
+                int id = factions[i].IsTropicalNatives ? 4 : 3;
+
+                GenerateLandUnit(factions[i], town.CurHex, id, false); //Tropical Indian
             }
         }
     }
@@ -537,5 +546,28 @@ public class GameManager : MonoBehaviour
         Debug.Log("End Turn");
         playerTurn = false;
         AIManager.instance.StartAITurn();
+    }
+
+    public NavalUnit CheckIfHexHasOurShipToBoard(Hex hex)
+    {
+        foreach (Unit unit in hex.UnitsInHex)
+        {
+            if (unit.UnitType == UnitType.Naval && unit.Faction == playerFaction)
+            {
+                NavalUnit ship = (NavalUnit)unit;
+                if (ship.Passengers.Count < ship.CargoHoldNum)
+                    return ship;
+            }
+        }
+        return null;
+    }
+
+    public void SetupCurrentTown(Town town)//setup town panel
+    {
+        curTown = town;
+        Hex[] aroundHexes = HexCalculator.GetHexAroundToArray(allHexes, curTown.CurHex);
+
+        UIManager.instance.ToggleTownPanel(true);
+        UIManager.instance.SetupCurrentTown(curTown.CurHex, aroundHexes);
     }
 }

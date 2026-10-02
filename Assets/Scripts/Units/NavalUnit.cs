@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public enum NavalUnitType
 {
@@ -23,6 +24,7 @@ public class NavalUnit : Unit
 
     [SerializeField]
     private int cargoHoldNum;
+    public int CargoHoldNum { get { return cargoHoldNum; } }
 
     [SerializeField]
     private List<LandUnit> passengers = new List<LandUnit>();
@@ -64,10 +66,13 @@ public class NavalUnit : Unit
     {
         base.StayOnHex(hex);
 
-        foreach (LandUnit unit in passengers)
+        foreach (LandUnit passenger in passengers)
         {
-            unit.CurHex = hex;
-            unit.CurPos = hex.Pos;
+            passenger.CurHex.UnitsInHex.Remove(passenger);
+            hex.UnitsInHex.Add(passenger);
+
+            passenger.CurHex = hex;
+            passenger.CurPos = hex.Pos;
         }
     }
 }

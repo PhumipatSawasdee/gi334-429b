@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public enum UnitType
 {
@@ -14,7 +15,9 @@ public enum UnitStatus
     OnBoard,
     Fortified,
     Clearing,
-    Building
+    Building,
+    WorkInField,
+    WorkInTown
 }
 
 public class Unit : MonoBehaviour, IPointerClickHandler
@@ -75,6 +78,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     [Header("Unit")]
     [SerializeField]
     protected SpriteRenderer unitSprite;
+    public SpriteRenderer UnitSprite { get { return unitSprite; } }
 
     [Header("Flag")]
     [SerializeField]
@@ -92,6 +96,15 @@ public class Unit : MonoBehaviour, IPointerClickHandler
         if (isMoving == true)
         {
             MoveToHex();
+        }
+
+        if (Keyboard.current.enterKey.wasPressedThisFrame)
+        {
+            if (this == gameMgr.CurUnit && curHex.HasTown)
+            {
+                if (curHex.Town != null)
+                    gameMgr.SetupCurrentTown(curHex.Town);
+            }
         }
     }
 
@@ -128,9 +141,23 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     public void OnPointerClick(PointerEventData eventData)
     {
         //Debug.Log("Mouse Click");
-        if (faction == gameMgr.PlayerFaction)
+        if (eventData.button == PointerEventData.InputButton.Left)
         {
-            gameMgr.SelectPlayerUnit(this);
+            if (faction == gameMgr.PlayerFaction)
+            {
+                gameMgr.SelectPlayerUnit(this);
+            }
+        }
+
+        if (eventData.button == PointerEventData.InputButton.Right)
+        {
+            if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, curHex))
+            {
+                if (faction == gameMgr.PlayerFaction)//same side unit
+                    gameMgr.CurUnit.PrepareMoveToHex(curHex);
+                else//diff side unit
+                    Debug.Log($"{gameMgr.CurUnit} Attacks {unitName}");
+            }
         }
     }
 
@@ -152,10 +179,14 @@ public class Unit : MonoBehaviour, IPointerClickHandler
 
     protected virtual void StayOnHex(Hex targetHex)
     {
+        curHex.UnitsInHex.Remove(this);
+
         isMoving = false;
         curHex = targetHex;
         targetHex = null;
         transform.position = curHex.transform.position; //confirm position to match this hex
+
+        curHex.UnitsInHex.Add(this);
 
         if (faction == gameMgr.PlayerFaction)
         {
