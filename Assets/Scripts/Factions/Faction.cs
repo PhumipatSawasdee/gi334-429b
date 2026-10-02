@@ -7,7 +7,15 @@ public enum Nation
     France,
     Spain,
     Netherland,
-    Portugal
+    Portugal,
+    Sioux,
+    Tupi,
+    Ironquois,
+    Apache,
+    Aztac,
+    Huron,
+    Maya,
+    Inca
 }
 
 public class Faction : MonoBehaviour

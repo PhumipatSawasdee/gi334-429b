@@ -44,6 +44,9 @@ TagManager:
   - name: Terrain
     uniqueID: 995318015
     locked: 0
+  - name: Town
+    uniqueID: 1380975609
+    locked: 0
   - name: Unit
     uniqueID: 2192592681
     locked: 0
