@@ -17,5 +17,5 @@ MonoBehaviour:
   terrainSprites:
   - {fileID: 21300000, guid: 34a08fe411947d54694b8cab21e4e559, type: 3}
   forestSprites: []
-  resourceYield: 
+  resourceYield: 0500000000000000000000000000000000000000000000000000000000000000
   moveCost: 0

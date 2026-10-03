@@ -100,6 +100,10 @@ public class GameManager : MonoBehaviour
     private Town curTown;
     public Town CurTown { get { return curTown; } set { curTown = value; } }
 
+    [SerializeField]
+    private ProductData[] productData;
+    public ProductData[] ProductData { get { return productData; } }
+
     public static GameManager instance;
 
     void Awake()
