@@ -8,14 +8,14 @@ public enum Nation
     Spain,
     Netherland,
     Portugal,
-    Sioux,
-    Tupi,
-    Ironquois,
-    Apache,
-    Aztac,
-    Huron,
-    Maya,
-    Inca
+    HaudenosauneeConfederacy,
+    Wendat,
+    Abenaki,
+    Pequot,
+    Mohegan,
+    Narragansett,
+    Wampanoag,
+    Mikmaq
 }
 
 public class Faction : MonoBehaviour

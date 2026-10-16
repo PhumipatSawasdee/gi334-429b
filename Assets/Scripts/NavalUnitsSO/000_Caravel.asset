@@ -17,6 +17,6 @@ MonoBehaviour:
   strength: 2
   movePointMax: 4
   visualRange: 1
-  shipIcon: {fileID: 21300000, guid: 78cb20160a217184492c08e17cdc3e77, type: 3}
+  shipIcon: {fileID: 21300000, guid: 4c451e842383a794cba4b2afa0b6ded2, type: 3}
   armed: 0
   cargoHoldNum: 2

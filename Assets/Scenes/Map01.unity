@@ -1564,7 +1564,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8043596529286060272, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: m_Name
-      value: Sioux
+      value: Haudenosaunee Confederacy
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1776,7 +1776,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8043596529286060272, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: m_Name
-      value: Aztec
+      value: Mohegan
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2933,7 +2933,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8043596529286060272, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: m_Name
-      value: Maya
+      value: Wampanoag
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4459,7 +4459,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8043596529286060272, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: m_Name
-      value: Ironquois
+      value: Abenaki
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4673,7 +4673,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8043596529286060272, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: m_Name
-      value: Tupi
+      value: Wendat
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7303,7 +7303,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8043596529286060272, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: m_Name
-      value: Apache
+      value: Pequot
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7540,7 +7540,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8043596529286060272, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: m_Name
-      value: Inca
+      value: Mi'kmaq
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8334,7 +8334,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8043596529286060272, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: m_Name
-      value: Huron
+      value: Narragansett
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

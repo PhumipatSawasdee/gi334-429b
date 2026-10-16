@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7a9cd89b359634489475091a3effa29, type: 3}
+  m_Name: Wendat
+  m_EditorClassIdentifier: Assembly-CSharp::FactionData
+  nation: 6
+  isEuropean: 0
+  flagIcon: {fileID: 585554210484106036, guid: f290ea3dd9d9ed845a14782d7149ef4e, type: 3}
+  shieldIcon: {fileID: 21300000, guid: 8564f5297e8e3cc4c8a7442712ece640, type: 3}
+  unitIcon: {fileID: 0}
+  townIcon: {fileID: -1407888554668869349, guid: 9abab18c09ac11245876ca1dc9c9dd3e, type: 3}
+  isTropicalNative: 0
