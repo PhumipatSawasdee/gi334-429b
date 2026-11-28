@@ -44,6 +44,15 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private TMP_Text[] btnYieldTexts;
 
+    [SerializeField]
+    private Transform foodParent;
+
+    [SerializeField]
+    private TMP_Text foodText;
+
+    [SerializeField]
+    private List<GameObject> foodIconList = new List<GameObject>();
+
     public static UIManager instance;
 
     private void Awake()
@@ -135,6 +144,7 @@ public class UIManager : MonoBehaviour
         SetupUnitDragOutsideTown(curHex);
         SetupUnitDragWorkingInTerrain();
         SetupYieldInTerrain();
+        UpdateTotalFoodIcons();
     }
 
     public void SetupParentSpacing(int n, Transform parent, int iconWidth, int parentWidth)
@@ -224,5 +234,36 @@ public class UIManager : MonoBehaviour
 
         blockImage.SetActive(false);
         professionPanel.SetActive(false);
+
+        if (currentSlot.Hex.YieldID == 0)
+            UpdateTotalFoodIcons();
+    }
+
+    public GameObject GenerateFoodIcon()
+    {
+        GameObject foodObj = Instantiate(yieldIconPrefab, foodParent);
+        Image iconImg = foodObj.GetComponent<Image>();
+
+        iconImg.sprite = GameManager.instance.ProductData[0].icons[0];
+
+        return foodObj;
+    }
+
+    public void UpdateTotalFoodIcons()
+    {
+        foreach (GameObject obj in foodIconList)
+            Destroy(obj);
+
+        foodIconList.Clear();
+
+        foodText.text = GameManager.instance.CurTown.TotalYieldThisTurn[0].ToString();
+        foodText.gameObject.SetActive(true);
+
+        for (int i = 0; i < GameManager.instance.CurTown.TotalYieldThisTurn[0]; i++)
+        {
+            GameObject iconobj = GenerateFoodIcon();
+            foodIconList.Add(iconobj);
+        }
+        SetupParentSpacing(GameManager.instance.CurTown.TotalYieldThisTurn[0], foodParent, 64, 300);
     }
 }
