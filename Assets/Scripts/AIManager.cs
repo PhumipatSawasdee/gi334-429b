@@ -48,6 +48,7 @@ public class AIManager : MonoBehaviour
                 yield return new WaitForSeconds(0.1f);
             }
         }
+
         GameManager.instance.GameTurn++;
         //New Turn Dialog and Focus on Player's unit
         Cursor.lockState = CursorLockMode.None;
@@ -55,8 +56,10 @@ public class AIManager : MonoBehaviour
         //Debug.Log("Release Mouse");
         //Debug.Log("New Turn");
 
-        GameManager.instance.PlayerTurn = true;
-        GameManager.instance.SelectPlayerFirstUnit();
+        /*GameManager.instance.PlayerTurn = true;
+        GameManager.instance.SelectPlayerFirstUnit();*/
+
+        GameManager.instance.StartNewTurn();
     }
 
     public void StartAITurn()
