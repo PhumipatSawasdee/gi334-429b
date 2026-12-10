@@ -52,9 +52,10 @@ public class LandUnit : Unit
     public NavalUnit TransportShip { get { return transportShip; } set { transportShip = value; } }
 
 
-    public void UnitInit(GameManager gameMgr, Faction fact, LandUnitData data)
+    public void UnitInit(GameManager gameMgr, UIManager uiMgr, Faction fact, LandUnitData data)
     {
         base.gameMgr = gameMgr;
+        base.uiMgr = uiMgr;
         faction = fact;
         flagSprite.sprite = fact.ShieldIcon;
 
@@ -112,6 +113,9 @@ public class LandUnit : Unit
         if (unitStatus == UnitStatus.Clearing)
             return;
 
+        if (landUnitType != LandUnitType.HardyPioneers)
+            return;
+
         if (curHex.HexType == HexType.Ocean || curHex.HexType == HexType.Mountains
             || curHex.HexType == HexType.Hills || !curHex.HasForest)
         {
@@ -122,6 +126,7 @@ public class LandUnit : Unit
         {
             //warning not enough tools
             Debug.Log("Not enough tools");
+            uiMgr.ShowColonyNotEnoughToolsText(toolsNum);
         }
         else
         {
@@ -135,17 +140,27 @@ public class LandUnit : Unit
         if (unitStatus == UnitStatus.Building || curHex.HasTown)
             return;
 
+        if (landUnitType != LandUnitType.HardyPioneers)
+            return;
+
         Debug.Log("Build Settlement");
 
         if (curHex.HexType == HexType.Ocean || curHex.HexType == HexType.Mountains || curHex.HasForest)
         {
             //warning has to be cleared land
             Debug.Log("Must be on Cleared Land");
+            uiMgr.ShowColonyClearLandText();
         }
         else if (toolsNum < 20)
         {
             //warning not enough tools
             Debug.Log("Not enough tools");
+            uiMgr.ShowColonyNotEnoughToolsText(toolsNum);
+        }
+        else if (gameMgr.CheckIfAroundHexHasTown(curHex))
+        {
+            Debug.Log("Must not be next to another town or village");
+            uiMgr.ShowColonyHasOtherTownAroundText();
         }
         else
         {
@@ -186,6 +201,8 @@ public class LandUnit : Unit
     protected override void StayOnHex(Hex hex)
     {
         base.StayOnHex(hex);
+
+        gameMgr.CheckUnmetFaction(this);
 
         if (hex.HexType != HexType.Ocean)
             return;
