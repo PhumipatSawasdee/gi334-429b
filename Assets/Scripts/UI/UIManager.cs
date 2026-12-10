@@ -61,6 +61,7 @@ public class UIManager : MonoBehaviour
 
     [SerializeField]
     private CargoSlot[] cargoSlots;
+    public CargoSlot[] CargoSlots { get { return cargoSlots; } }
 
     [SerializeField]
     private List<GameObject> allShipIcons;
@@ -75,6 +76,55 @@ public class UIManager : MonoBehaviour
     [SerializeField]
     private GameObject stockDragPrefab;
     public GameObject StockDragPrefab { get { return stockDragPrefab; } }
+
+    [SerializeField]
+    private GameObject cargoDragPrefab; //icon dragged from ship's cargo
+    public GameObject CargoDragPrefab { get { return cargoDragPrefab; } }
+
+
+    [SerializeField]
+    private TMP_Text moneyText;
+
+    [SerializeField]
+    private TMP_Text moneyEuropeText;
+
+    [Header("Europe")]
+    [SerializeField]
+    private GameObject europePanel;
+
+    [SerializeField]
+    private GameObject toEuropeShipsParent;
+
+    [SerializeField]
+    private GameObject fromEuropeShipsParent;
+
+    [SerializeField]
+    private List<GameObject> allShipToEuropeIcons;
+
+    [SerializeField]
+    private List<GameObject> allShipFromEuropeIcons;
+
+    [SerializeField]
+    private List<GameObject> allShipInEuropeIcons;
+    public List<GameObject> AllShipInEuropeIcons { get { return allShipInEuropeIcons; } }
+
+    [SerializeField]
+    private GameObject europePortShipsParent;
+
+    [SerializeField]
+    private CargoSlot[] cargoSlotsEurope; //ship's cargo hold (Europe)
+    public CargoSlot[] CargoSlotsEurope { get { return cargoSlotsEurope; } }
+
+    [SerializeField]
+    private StockSlot[] stockSlotsEurope; //Europe's port slot
+
+    [SerializeField]
+    private bool inEurope;
+    public bool InEurope { get { return inEurope; } }
+
+    [SerializeField]
+    private GameObject shipDragPrefab; //ship icon drag
+    public GameObject ShipDragPrefab { get { return shipDragPrefab; } }
 
     public static UIManager instance;
 
@@ -162,6 +212,7 @@ public class UIManager : MonoBehaviour
             HideUnitWorkInTown(GameManager.instance.CurTown.CurHex);
             DestroyAllShipIcons();
             DisableAllCargoSlots(cargoSlots);
+            DeleteAllCargoDragsInSlots(cargoSlots);
         }
         townPanel.SetActive(show);
     }
@@ -176,6 +227,7 @@ public class UIManager : MonoBehaviour
         SetupStockSlots(curHex);
         SetupShipsInPort(curHex);
         SetupShipsCargoSlot(curHex);
+        UpdateMoneyText();
     }
 
     public void SetupParentSpacing(int n, Transform parent, int iconWidth, int parentWidth)
@@ -302,6 +354,9 @@ public class UIManager : MonoBehaviour
     {
         if (townPanel.activeInHierarchy)
             ToggleTownPanel(false);
+
+        if (europePanel.activeInHierarchy)
+            ToggleEuropePanel(false);
     }
 
 
@@ -309,7 +364,7 @@ public class UIManager : MonoBehaviour
     {
         for (int i = 0; i < stockSlots.Length; i++)
         {
-            stockSlots[i].StockInit(i, hex.Town);
+            stockSlots[i].StockInit(i, hex.Town, inEurope);
         }
     }
 
@@ -323,12 +378,12 @@ public class UIManager : MonoBehaviour
                 allShipIcons.Add(unitObj);
 
                 ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
-                shipIcon.UnitInit((NavalUnit)unit);
+                shipIcon.UnitInit((NavalUnit)unit, false);
             }
         }
     }
 
-    public void SetupCargoSlot(NavalUnit ship)
+    public void SetupCargoSlot(NavalUnit ship, CargoSlot[] cargoSlots)
     {
         for (int i = 0; i < cargoSlots.Length; i++)
         {
@@ -350,7 +405,8 @@ public class UIManager : MonoBehaviour
             {
                 //first ship
                 NavalUnit firstShip = unit.gameObject.GetComponent<NavalUnit>();
-                SetupCargoSlot(firstShip);
+                SetupCargoSlot(firstShip, cargoSlots);
+                UpdateCargoSlots(firstShip, cargoSlots);
 
                 break;
             }
@@ -372,5 +428,182 @@ public class UIManager : MonoBehaviour
         {
             slot.gameObject.SetActive(false);
         }
+    }
+
+    public void ToggleStockDragRaycast(bool flag)
+    {
+        foreach (StockSlot slot in stockSlots)
+        {
+            slot.ToggleRayCastStockDrag(flag);
+        }
+    }
+
+    private void DeleteAllCargoDragsInSlots(CargoSlot[] cargoSlots)
+    {
+        foreach (CargoSlot slot in cargoSlots)
+        {
+            if (slot.CargoDrag != null)
+            {
+                Destroy(slot.CargoDrag.gameObject);
+                slot.CargoDrag = null;
+            }
+        }
+    }
+
+
+    public void UpdateCargoSlots(NavalUnit ship, CargoSlot[] cargoSlots) //Update icon in ship's hold
+    {
+        DeleteAllCargoDragsInSlots(cargoSlots);
+
+        for (int i = 0; i < ship.CargoList.Count; i++)
+        {
+            GameObject cargoDragObj =
+                Instantiate(cargoDragPrefab, cargoSlots[i].transform.position, Quaternion.identity, cargoSlots[i].transform);
+
+            CargoDrag cargoDrag = cargoDragObj.GetComponent<CargoDrag>();
+            cargoSlots[i].CargoDrag = cargoDrag;
+
+            int productId = ship.CargoList[i].ProductID;
+            Sprite icon = GameManager.instance.ProductData[productId].icons[0];
+
+            cargoDrag.CargoDragInit(ship, icon, i);
+        }
+    }
+
+    public void ToggleEuropePanel(bool flag)
+    {
+        if (flag == false)
+        {
+            DestroyAllShipsEuropeIcons();
+            DisableAllCargoSlots(cargoSlotsEurope);
+            europePanel.SetActive(false);
+            inEurope = false;
+        }
+        else
+        {
+            townPanel.SetActive(false);
+            europePanel.SetActive(true);
+            inEurope = true;
+
+            SetupShipsToEurope(EuropeManager.instance.ShipsToEurope);
+            SetupShipsFromEurope(EuropeManager.instance.ShipsFromEurope);
+            SetupShipsInEurope(EuropeManager.instance.ShipsInEurope);
+            SetupShipsCargoSlotEurope(EuropeManager.instance.ShipsInEurope);
+            SetupStockSlotsEurope();
+            UpdateMoneyEuropeText();
+        }
+    }
+
+    public void CheckEuropePanel()
+    {
+        if (europePanel.activeInHierarchy)
+            ToggleEuropePanel(false);
+        else
+            ToggleEuropePanel(true);
+    }
+
+    private void SetupShipsToEurope(List<ShipInTransit> shipsToEU)
+    {
+        foreach (ShipInTransit shipInTransit in shipsToEU)
+        {
+            GameObject unitObj = Instantiate(shipInPortPrefab, toEuropeShipsParent.transform);
+            allShipToEuropeIcons.Add(unitObj);
+
+            ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
+            shipIcon.UnitInit(shipInTransit.Ship, false);
+            shipIcon.UpdateTurnText(shipInTransit.TurnLeft);
+        }
+    }
+
+    public void DestroyShipIcons(List<GameObject> shipList)
+    {
+        foreach (GameObject obj in shipList)
+        {
+            Destroy(obj);
+        }
+        shipList.Clear();
+    }
+
+    private void DestroyAllShipsEuropeIcons()
+    {
+        DestroyShipIcons(allShipToEuropeIcons);
+        DestroyShipIcons(allShipFromEuropeIcons);
+        DestroyShipIcons(allShipInEuropeIcons);
+    }
+
+    public void SetupShipsInEurope(List<NavalUnit> ships)
+    {
+        foreach (Unit unit in ships)
+        {
+            if (unit.UnitType == UnitType.Naval)
+            {
+                GameObject unitObj = Instantiate(shipInPortPrefab, europePortShipsParent.transform);
+                allShipInEuropeIcons.Add(unitObj);
+
+                ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
+                shipIcon.UnitInit((NavalUnit)unit, false);
+            }
+        }
+    }
+
+    private void SetupShipsCargoSlotEurope(List<NavalUnit> ships)
+    {
+        foreach (Unit unit in ships)
+        {
+            if (unit.UnitType == UnitType.Naval)
+            {
+                //first ship
+                NavalUnit firstShip = unit.gameObject.GetComponent<NavalUnit>();
+                SetupCargoSlot(firstShip, cargoSlotsEurope);
+                UpdateCargoSlots(firstShip, cargoSlotsEurope);
+
+                break;
+            }
+        }
+    }
+
+
+    public void SetupStockSlotsEurope()
+    {
+        for (int i = 0; i < stockSlotsEurope.Length; i++)
+        {
+            stockSlotsEurope[i].StockInitEurope(i);
+        }
+    }
+
+    public void UpdateMoneyText()
+    {
+        moneyText.text = $"{GameManager.instance.PlayerFaction.Money}";
+    }
+
+    public void UpdateMoneyEuropeText()
+    {
+        moneyEuropeText.text = $"{GameManager.instance.PlayerFaction.Money}";
+    }
+
+    private void SetupShipsFromEurope(List<ShipInTransit> shipsToEU)
+    {
+        foreach (ShipInTransit shipInTransit in shipsToEU)
+        {
+            GameObject unitObj = Instantiate(shipInPortPrefab, fromEuropeShipsParent.transform);
+            allShipFromEuropeIcons.Add(unitObj);
+
+            ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
+            shipIcon.UnitInit(shipInTransit.Ship, false);
+            shipIcon.UpdateTurnText(shipInTransit.TurnLeft);
+        }
+    }
+
+    public void UpdateIconsFromEuropeToNewWorld()
+    {
+        DestroyShipIcons(allShipFromEuropeIcons);
+        SetupShipsFromEurope(EuropeManager.instance.ShipsFromEurope);
+
+        DestroyShipIcons(AllShipInEuropeIcons);
+        SetupShipsInEurope(EuropeManager.instance.ShipsInEurope);
+
+        DeleteAllCargoDragsInSlots(cargoSlotsEurope);
+        DisableAllCargoSlots(cargoSlotsEurope);
+        SetupShipsCargoSlotEurope(EuropeManager.instance.ShipsInEurope);
     }
 }
