@@ -15,6 +15,6 @@ MonoBehaviour:
   id: 4
   productName: Furs
   icons:
-  - {fileID: 21300000, guid: 2f66457dc1d196b4db8a7276b07c162a, type: 3}
+  - {fileID: 7971051402114603753, guid: b33c90fd64bdeba409997ad3ba02d2df, type: 3}
   startBid: 6
   startAsk: 12

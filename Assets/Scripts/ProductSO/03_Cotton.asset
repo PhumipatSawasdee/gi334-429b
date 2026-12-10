@@ -15,6 +15,6 @@ MonoBehaviour:
   id: 3
   productName: Cotton
   icons:
-  - {fileID: 21300000, guid: 669a96de2164d09458dad03a99aef404, type: 3}
+  - {fileID: 3370835481429039019, guid: f046380e6fd5509459348b7888c8f977, type: 3}
   startBid: 3
   startAsk: 5

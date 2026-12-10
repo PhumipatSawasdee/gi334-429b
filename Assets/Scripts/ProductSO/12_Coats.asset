@@ -15,6 +15,6 @@ MonoBehaviour:
   id: 12
   productName: Coats
   icons:
-  - {fileID: 21300000, guid: 388768af40f68aa40916bc66c274f0cb, type: 3}
+  - {fileID: -5859132328263440688, guid: 99c8b224692a9ed459ebb7540172edfc, type: 3}
   startBid: 13
   startAsk: 17

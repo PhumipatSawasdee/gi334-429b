@@ -15,6 +15,6 @@ MonoBehaviour:
   id: 5
   productName: Lumber
   icons:
-  - {fileID: 21300000, guid: 2b2ec0d862323194f9483168c8a3ceb5, type: 3}
+  - {fileID: -6284057311778558565, guid: 43099a425ad2edc46b5210606faf8512, type: 3}
   startBid: 3
   startAsk: 7
