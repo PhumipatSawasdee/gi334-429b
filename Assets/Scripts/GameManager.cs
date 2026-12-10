@@ -116,8 +116,18 @@ public class GameManager : MonoBehaviour
     private Unit loser;
 
     [SerializeField]
+    private Unit curTarget;
+    public Unit CurTarget { get { return curTarget; } set { curTarget = value; } }
+
+    [SerializeField]
     private Faction curForeignFaction; //cur Faction that player's meeting
     public Faction CurForeignFaction { get { return curForeignFaction; } set { curForeignFaction = value; } }
+
+    private bool foundNewLand = false;
+    public bool FoundNewLand { get { return foundNewLand; } set { foundNewLand = value; } }
+
+    private bool firstTimeMakeLandfall = false;
+    public bool FirstTimeMakeLandfall { get { return firstTimeMakeLandfall; } set {  firstTimeMakeLandfall = value; } }
 
     public static GameManager instance;
 
@@ -296,6 +306,12 @@ public class GameManager : MonoBehaviour
             SelectPlayerUnit(ship);
             CameraController.instance.MoveCamera(ship.CurPos);
             ship.Visible = true;
+        }
+        else
+        {
+            Hex destinationHex = FindNearestLandHexToLand(yPos);
+            if (destinationHex != null) 
+                ship.SetUnitDestination(destinationHex);
         }
     }
 
@@ -553,6 +569,7 @@ public class GameManager : MonoBehaviour
         {
             unit.CurHex.ClearForest();
             unit.UnitStatus = UnitStatus.None;
+            unit.ChangeStatusIcon();
         }
     }
 
@@ -562,6 +579,7 @@ public class GameManager : MonoBehaviour
         {
             GenerateTown(faction, unit.CurHex);
             unit.UnitStatus = UnitStatus.None;
+            unit.ChangeStatusIcon();
         }
     }
 
@@ -659,6 +677,9 @@ public class GameManager : MonoBehaviour
         SelectPlayerFirstUnit();
         AccumulateStockAllTowns();
 
+        EuropeManager.instance.RandomImmigrantsToNewWorld();
+        EuropeManager.instance.ConsumeEUStock();
+
         DialogManager.instance.ToggleAiMoveDialog(false);
     }
 
@@ -729,6 +750,8 @@ public class GameManager : MonoBehaviour
 
     private void CalculateCombatLogic(Unit ourUnit, Unit enemyUnit)
     {
+        curTarget = enemyUnit;
+
         if (ourUnit.Strength > enemyUnit.Strength)
         {
             winner = ourUnit;
@@ -928,5 +951,134 @@ public class GameManager : MonoBehaviour
             unit.TransportShip = null;
         }
         ship.Passengers.Clear();
+    }
+
+    private Hex FindNearestLandHexToLand(int y)
+    {
+        int min = oceanEdgeIndex - 3;
+        int max = oceanEdgeIndex + 4;
+
+        Hex destHex = null;
+
+        for (int x = min; x <= max; x++)
+        {
+            //Debug.Log($"checking:{x},{y}");
+            if (allHexes[x, y].HexType != HexType.Ocean)
+            {
+                //Debug.Log($"found:{x},{y}");
+                destHex = allHexes[x, y];
+            }
+        }
+        return destHex;
+    }
+
+    public int GetIfProductIDDoubledFromExpert(Hex hex)
+    {
+        LandUnit landUnit = (LandUnit)hex.Labor;
+        if (landUnit == null)
+            return -1;
+
+        int productID = -1;
+
+        switch (landUnit.LandUnitType)
+        {
+            case LandUnitType.Farmers:
+                if (hex.HexType != HexType.Ocean)
+                    productID = 0;//Corn
+                break;
+            case LandUnitType.Fishermen:
+                if (hex.HexType == HexType.Ocean)
+                    productID = 0;//Fish
+                break;
+            case LandUnitType.SugarPlanters:
+                productID = 1;
+                break;
+            case LandUnitType.TobaccoPlanters:
+                productID = 2;
+                break;
+            case LandUnitType.CottonPlanters:
+                productID = 3;
+                break;
+            case LandUnitType.FurTrappers:
+                productID = 4;
+                break;
+            case LandUnitType.Lumberjacks:
+                productID = 5;
+                break;
+            case LandUnitType.OreMiners:
+                productID = 6;
+                break;
+            case LandUnitType.SilverMiners:
+                productID = 7;
+                break;
+            case LandUnitType.Ranchers:
+                productID = 8;
+                break;
+            case LandUnitType.RumDistillers:
+                productID = 9;
+                break;
+            case LandUnitType.Tobacconists:
+                productID = 10;
+                break;
+            case LandUnitType.CottonWeavers:
+                productID = 11;
+                break;
+            case LandUnitType.FurTraders:
+                productID = 12;
+                break;
+            case LandUnitType.Blacksmiths:
+                productID = 14;
+                break;
+            case LandUnitType.Gunsmiths:
+                productID = 15;
+                break;
+            case LandUnitType.Carpenters:
+                productID = 16;//Hammers
+                break;
+            case LandUnitType.FirebrandPreachers:
+                productID = 17;//Crosses
+                break;
+            case LandUnitType.Statesmen:
+                productID = 18;//Bells
+                break;
+        }
+        return productID;
+    }
+
+    public void ToAttackNationAtPeace(Unit defender)
+    {
+        if (defender.Faction != null)
+        {
+            curForeignFaction = defender.Faction;
+            curTarget = defender;
+            DialogManager.instance.ToggleArmyDialog(true);
+            DialogManager.instance.WhetherToDeclareWarOnNation();
+        }
+    }
+
+    public bool CheckIfHexAroundHasLand(Hex hex)
+    {
+        return HexCalculator.CheckIfHexAroundHasLand(allHexes, hex);
+    }
+
+    public void CheckIfFoundNewLand(Hex hex)
+    {
+        if (foundNewLand == false)
+        {
+            if (CheckIfHexAroundHasLand(hex))
+            {
+                DialogManager.instance.ToggleNewLandEvent(true);
+                foundNewLand = true;
+            }
+        }
+    }
+
+    public void CheckIfFirstTimeLandfall(Hex hex)
+    {
+        if (firstTimeMakeLandfall == false && hex.HexType != HexType.Ocean)
+        {
+            DialogManager.instance.ToggleMakeLandfallEvent(true);
+            firstTimeMakeLandfall = true;
+        }
     }
 }

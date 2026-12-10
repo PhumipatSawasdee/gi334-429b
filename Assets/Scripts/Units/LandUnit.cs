@@ -14,7 +14,22 @@ public enum LandUnitType
     Lumberjacks,
     Carpenters,
     OreMiners,
-    Blacksmiths
+    Blacksmiths,
+    SugarPlanters,
+    TobaccoPlanters,
+    CottonPlanters,
+    FurTrappers,
+    SilverMiners,
+    Ranchers,
+    RumDistillers,
+    Tobacconists,
+    CottonWeavers,
+    FurTraders,
+    Missionaries,
+    FirebrandPreachers,
+    Statesmen,
+    Gunsmiths,
+    PettyCriminals
 }
 
 public class LandUnit : Unit
@@ -132,6 +147,7 @@ public class LandUnit : Unit
         {
             unitStatus = UnitStatus.Clearing;
             toolsNum -= 20;
+            ChangeStatusIcon();
         }
     }
 
@@ -166,6 +182,7 @@ public class LandUnit : Unit
         {
             unitStatus = UnitStatus.Building;
             toolsNum -= 20;
+            ChangeStatusIcon();
         }
     }
 
@@ -202,7 +219,13 @@ public class LandUnit : Unit
     {
         base.StayOnHex(hex);
 
+        if (destinationHex != null)
+            CheckMoveToDestination();
+
         gameMgr.CheckUnmetFaction(this);
+
+        if (faction == gameMgr.PlayerFaction)
+            gameMgr.CheckIfFirstTimeLandfall(curHex);
 
         if (hex.HexType != HexType.Ocean)
             return;

@@ -6,9 +6,13 @@ public class ToNewWorldSlot : MonoBehaviour, IDropHandler
     [SerializeField]
     private EuropeManager EUMgr;
 
+    [SerializeField]
+    private UIManager UIMgr;
+
     void Awake()
     {
         EUMgr = EuropeManager.instance;
+        UIMgr = UIManager.instance;
     }
 
     public void OnDrop(PointerEventData eventData)
@@ -19,7 +23,11 @@ public class ToNewWorldSlot : MonoBehaviour, IDropHandler
         ShipDrag shipDrag = unitObj.GetComponent<ShipDrag>();
         if (shipDrag == null)
             return;
-        EUMgr.AllowToGoToNewWorld(shipDrag.Ship); //go to New World
-    }
 
+        EUMgr.CheckIfPassengerInEuropeReadyToBoardShip(shipDrag.Ship);
+        EUMgr.AllowToGoToNewWorld(shipDrag.Ship); //go to New World
+
+        UIMgr.DestroyOldUnitDrag();
+        UIMgr.SetupUnitDragInEuropePort();
+    }
 }

@@ -153,13 +153,24 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void DestroyOldUnitDrag()
+    public void DestroyOldUnitDrag()
     {
-        foreach (GameObject obj in allUnitDrags)
+        if (inEurope)
         {
-            Destroy(obj);
+            foreach (GameObject obj in waitingLandUnitsInEuropeIcons)
+            {
+                Destroy(obj);
+            }
+            waitingLandUnitsInEuropeIcons.Clear();
         }
-        allUnitDrags.Clear();
+        else
+        {
+            foreach (GameObject obj in allUnitDrags)
+            {
+                Destroy(obj);
+            }
+            allUnitDrags.Clear();
+        }
     }
 
     private void HideUnitWorkInTown(Hex hex)
@@ -301,6 +312,14 @@ public class UIManager : MonoBehaviour
 
         for (int i = 0; i < btnYieldTexts.Length; i++)
         {
+            int id = GameManager.instance.GetIfProductIDDoubledFromExpert(currentSlot.Hex);
+            int n = 0;
+
+            if (i == id)
+                n = currentSlot.NormalYield[i] * 2;
+            else
+                n = currentSlot.NormalYield[i];
+
             string s = string.Format("{0} {1}",
                 currentSlot.NormalYield[i], GameManager.instance.ProductData[i].productName);
 
@@ -500,6 +519,8 @@ public class UIManager : MonoBehaviour
             SetupShipsFromEurope(EuropeManager.instance.ShipsFromEurope);
             SetupShipsInEurope(EuropeManager.instance.ShipsInEurope);
             SetupShipsCargoSlotEurope(EuropeManager.instance.ShipsInEurope);
+            DestroyOldUnitDrag();
+            SetupUnitDragInEuropePort();
             SetupStockSlotsEurope();
             UpdateMoneyEuropeText();
         }
@@ -833,5 +854,20 @@ public class UIManager : MonoBehaviour
                 }
             }
         }
+    }
+
+    public void CreateRandonImnigrantsUnitDragInEuropePort(int i) //Create random immigrants to new world
+    {
+        LandUnit landUnit = GameManager.instance.GenerateHiddenLandUnit(i);
+        EuropeManager.instance.LandUnitsInEurope.Add(landUnit);
+
+        //Hide-unit's-game - object in map@1
+        landUnit.gameObject.SetActive(false);
+
+        GameObject unitObj = Instantiate(unitDragPrefab, europePortUnitParent.transform);
+        waitingLandUnitsInEuropeIcons.Add(unitObj);
+
+        UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
+        unitDrag.UnitInit(landUnit);
     }
 }

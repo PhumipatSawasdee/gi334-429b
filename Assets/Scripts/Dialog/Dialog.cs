@@ -57,6 +57,14 @@ public class Dialog : MonoBehaviour
     [SerializeField]
     private TMP_Text[] defenderStrText;
 
+    [SerializeField]
+    private DialogManager dialogMgr;
+
+    void Awake()
+    {
+        dialogMgr = DialogManager.instance;
+    }
+
     public void DialogCombatAnalysisInit(Unit attacker, Unit defender)
     {
         Debug.Log(attackerFactionImage);
@@ -167,5 +175,136 @@ public class Dialog : MonoBehaviour
 
         if (btnOkay != null)
             btnOkay.gameObject.SetActive(true);
+    }
+
+    public void ToDeclareWarQuestion(Faction faction)
+    {
+        if (notiText != null)
+        {
+            notiText.text =
+                ($"We are currently at peace with <color=yellow>{faction.Nation}</color>. " +
+                $"Do you really want to attack?");
+        }
+
+        if (yesText != null)
+            yesText.text = ($"Yes, let's declare WAR on them!!!");
+
+        if (noText != null)
+            noText.text = ($"No, call off the attack.");
+
+        if (btnYes != null)
+            btnYes.gameObject.SetActive(true);
+
+        if (btnNo != null)
+            btnNo.gameObject.SetActive(true);
+
+        if (btnOkay != null)
+            btnOkay.gameObject.SetActive(false);
+    }
+
+    public void YouHaveDeclaredWarByAttack(Faction faction)
+    {
+        if (notiText != null)
+        {
+            notiText.text =
+                ($"You are now at war with <color=yellow>{faction.Nation}</color>.");
+        }
+
+        if (btnYes != null)
+            btnYes.gameObject.SetActive(false);
+
+        if (btnNo != null)
+            btnNo.gameObject.SetActive(false);
+
+        if (btnOkay != null)
+            btnOkay.gameObject.SetActive(true);
+    }
+
+    public void NotifyAboutMakingLandFall()
+    {
+        if (notiText != null)
+        {
+            notiText.text =
+                $"Press <color=yellow>Tab</color> to select other <color=yellow>Land Units</color>. " +
+                $"Then right click on land to make landfall.";
+        }
+
+        if (btnYes != null)
+            btnYes.gameObject.SetActive(false);
+
+        if (btnNo != null)
+            btnNo .gameObject.SetActive(false);
+
+        if (btnOkay != null)
+            btnOkay.gameObject.SetActive(true);
+    }
+
+    public void NotifyAboutBuildingSettlement()
+    {
+        if (notiText != null)
+        {
+            notiText.text =
+                $"Find a suitable clear land and press <color=yellow>B</color> to build a settlement." +
+                $"You can press <color=yellow>P</color> to cut trees.";
+        }
+
+        if (btnYes != null)
+            btnYes.gameObject.SetActive(false);
+
+        if (btnNo != null)
+            btnNo.gameObject.SetActive(false);
+
+        if (btnOkay != null)
+        {
+            btnOkay.gameObject.SetActive(true);
+            btnOkay.onClick.RemoveAllListeners();
+            btnOkay.onClick.AddListener(() => dialogMgr.ToggleColonyDialog(false));
+        }
+    }
+
+    public void PriceInEuropeChange(string productName, string newPrice)
+    {
+        if (notiText != null)
+        {
+            notiText.text = 
+                $"<color=yellow>{productName}</color> price in Europe changes to." +
+                $"<color=yellow>{newPrice}</color>.";
+        }
+
+        if (btnYes != null)
+            btnYes.gameObject.SetActive(false);
+
+        if (btnNo != null)
+            btnNo.gameObject.SetActive(false);
+
+        if (btnOkay != null)
+        {
+            btnOkay.gameObject.SetActive(true);
+            btnOkay.onClick.RemoveAllListeners();
+            btnOkay.onClick.AddListener(() => dialogMgr.ToggleTradeDialog(false));
+        }
+    }
+
+    public void NotifyAboutImmigrantsWaiting(string unitName)
+    {
+        if (notiText != null)
+        {
+            notiText.text =
+                $"Due to religious unrest, <color=yellow>{unitName}</color> wants to immigrate to the new world. " +
+                $"They are waiting at your Europe hone port, Press <color=yellow>E</color>.";
+        }
+
+        if (btnYes != null)
+            btnYes.gameObject.SetActive(false);
+
+        if (btnNo != null)
+            btnNo.gameObject.SetActive(false);
+
+        if (btnOkay != null)
+        {
+            btnOkay.gameObject.SetActive(true);
+            btnOkay.onClick.RemoveAllListeners();
+            btnOkay.onClick.AddListener(() => dialogMgr.ToggleReligiousDialog(false));
+        }
     }
 }

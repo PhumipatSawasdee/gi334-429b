@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class DialogManager : MonoBehaviour
@@ -7,6 +8,9 @@ public class DialogManager : MonoBehaviour
 
     [SerializeField]
     private DialogData[] dialogData;
+
+    [SerializeField]
+    private GameObject[] eventPanels;
 
     public static DialogManager instance;
 
@@ -126,5 +130,84 @@ public class DialogManager : MonoBehaviour
             dialogs[1].NotiText.text = ($"Year: {GameManager.instance.Year}\nAI is moving...");
 
         dialogs[1].gameObject.SetActive(flag);
+    }
+
+    #region Army Dialog
+    public void ToggleArmyDialog(bool flag)
+    {
+        dialogs[2].gameObject.SetActive(flag);
+    }
+
+    public void WhetherToDeclareWarOnNation()
+    {
+        GameManager.instance.CurForeignFaction.MetByPlayer = true;
+        dialogs[2].ToDeclareWarQuestion(GameManager.instance.CurForeignFaction);
+    }
+
+    public void LetsDeclarWarOnThem()//Map with Yes (Declare war on them) button
+    {
+        GameManager.instance.CurForeignFaction.AtPeaceWithPlayer = false;
+        dialogs[2].YouHaveDeclaredWarByAttack(GameManager.instance.CurForeignFaction);
+    }
+
+    public void AttackAfterDeclareWar()
+    {
+        ToggleArmyDialog(false);
+        if (GameManager.instance.CurTarget != null)
+        {
+            Unit defender = GameManager.instance.CurTarget;
+            GameManager.instance.CurUnit.AttackUnit(defender.CurHex, defender);
+        }
+    }
+    #endregion
+
+    public void ToggleNewLandEvent(bool flag)
+    {
+        eventPanels[0].SetActive(flag);
+    }
+
+    public void ShowScoutToMakeLandFall()
+    {
+        dialogs[4].gameObject.SetActive(true);
+        dialogs[4].NotifyAboutMakingLandFall();
+    }
+
+    public void ShowColonyNotifyBuildSettlement()
+    {
+        ToggleColonyDialog(true);
+        dialogs[6].NotifyAboutBuildingSettlement();
+    }
+
+    public void ToggleMakeLandfallEvent(bool flag)
+    {
+        eventPanels[1].SetActive(flag);
+    }
+
+    public void ToggleTradeDialog(bool flag)
+    {
+        dialogs[7].gameObject.SetActive(flag);
+    }
+
+    public void PriceChangeNotification(int id, int newPrice)
+    {
+        dialogs[7].gameObject.SetActive(true);
+
+        string productName = GameManager.instance.ProductData[id].productName;
+        string newPriceString = newPrice.ToString();
+
+        dialogs[7].PriceInEuropeChange(productName, newPriceString);
+    }
+
+    public void ToggleReligiousDialog(bool flag)
+    {
+        dialogs[8].gameObject.SetActive(flag);
+    }
+
+    public void ImmigrantsNotification(int id)
+    {
+        ToggleReligiousDialog(true);
+
+        string unitName = GameManager.instance.LandUnitData[id].unitName;
+        dialogs[8].NotifyAboutImmigrantsWaiting(unitName);
     }
 }

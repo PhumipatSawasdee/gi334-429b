@@ -38,6 +38,9 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (uiMgr.InEurope)
+            return;
+
         iconParent = transform.parent;
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
@@ -46,6 +49,9 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     public void OnDrag(PointerEventData eventData)
     {
+        if (!uiMgr.InEurope) 
+            return;
+
         transform.position = Mouse.current.position.value;
     }
 

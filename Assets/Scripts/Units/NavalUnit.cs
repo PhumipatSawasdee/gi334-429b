@@ -87,6 +87,12 @@ public class NavalUnit : Unit
 
         gameMgr.CheckUnmetFaction(this);
         gameMgr.CheckShipToEurope();
+
+        if (faction == gameMgr.PlayerFaction)
+            gameMgr.CheckIfFoundNewLand(hex);
+
+        if (destinationHex != null)
+            CheckMoveToDestination();
     }
 
     public int AddCargo(int id, Cargo newCargo)
