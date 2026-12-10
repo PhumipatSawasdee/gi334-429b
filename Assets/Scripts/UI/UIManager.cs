@@ -126,6 +126,10 @@ public class UIManager : MonoBehaviour
     private GameObject shipDragPrefab; //ship icon drag
     public GameObject ShipDragPrefab { get { return shipDragPrefab; } }
 
+    [SerializeField]
+    private GameObject purchaseShipPanel;
+    public GameObject PurchaseShipPanel { get { return purchaseShipPanel; } }
+
     public static UIManager instance;
 
     private void Awake()
@@ -220,13 +224,20 @@ public class UIManager : MonoBehaviour
     public void SetupCurrentTown(Hex curHex, Hex[] aroundHexes)
     {
         SetupHexSlots(curHex, aroundHexes);
+
+        CheckShipArriveWithPassenger(curHex);
+
         SetupUnitDragOutsideTown(curHex);
+
         SetupUnitDragWorkingInTerrain();
         SetupYieldInTerrain();
+
         UpdateTotalFoodIcons();
         SetupStockSlots(curHex);
+
         SetupShipsInPort(curHex);
         SetupShipsCargoSlot(curHex);
+
         UpdateMoneyText();
     }
 
@@ -620,5 +631,207 @@ public class UIManager : MonoBehaviour
     public void ShowColonyHasOtherTownAroundText()
     {
         DialogManager.instance.ShowColonyHasOtherTownAround();
+    }
+
+    //Setup selected ship's cargo slot in New World
+    public void SetupSelectedShipsCargoSlot(NavalUnit ship)
+    {
+        SetupCargoSlot(ship, cargoSlots);
+        UpdateCargoSlots(ship, cargoSlots);
+    }
+
+    //Setup selected ship's cargo slot in Europe
+    public void SetupSelectedShipsCargoSlotEurope(NavalUnit ship)
+    {
+        SetupCargoSlot(ship, cargoSlotsEurope);
+        UpdateCargoSlots(ship, cargoSlotsEurope);
+    }
+
+    public void TogglePurchasePanel(bool flag)
+    {
+        purchaseShipPanel.SetActive(flag);
+    }
+
+    public void AddNewShipInEurope(int i)
+    {
+        if (!GameManager.instance.CheckShipPriceAndMoney(i))
+            return;
+
+        NavalUnit ship = GameManager.instance.GenerateHiddenShip(i);
+        EuropeManager.instance.ShipsInEurope.Add(ship);
+
+        //Hide ship game object in map01
+        ship.gameObject.SetActive(false);
+
+        GameObject unitObj = Instantiate(shipInPortPrefab, europePortShipsParent.transform);
+        allShipInEuropeIcons.Add(unitObj);
+
+        ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
+        shipIcon.UnitInit(ship, true);
+
+        GameManager.instance.PayShipPrice(i);
+        UpdateMoneyEuropeText();
+        TogglePurchasePanel(false);
+
+        SetupSelectedShipsCargoSlotEurope(ship);
+    }
+
+    [SerializeField]
+    private LandUnit curLandUnit;
+    public LandUnit CurLandUnit { get { return curLandUnit; } set { curLandUnit = value; } }
+
+    [SerializeField]
+    private GameObject orderPanel;
+    public GameObject OrderPanel { get { return orderPanel; } set { orderPanel = value; } }
+
+    [SerializeField]
+    private GameObject trainUnitPanel;
+    public GameObject TrainUnitPanel { get { return trainUnitPanel; } }
+
+    [SerializeField]
+    private GameObject europePortUnitParent;
+
+    [SerializeField]
+    private List<GameObject> waitingLandUnitsInEuropeIcons; //icons of people waiting at the port
+    public List<GameObject> WaitingLandUnitsInEuropeIcons { get { return waitingLandUnitsInEuropeIcons; } }
+
+    [SerializeField]
+    private UnitDrag curUnitIcon; //current land Unit icon a player has selected
+    public UnitDrag CurUnitIcon { get { return curUnitIcon; } set { curUnitIcon = value; } }
+
+    public void ToggleOrderPanel(bool flag)
+    {
+        blockImage.SetActive(flag);
+        orderPanel.SetActive(flag);
+    }
+
+    public void CheckShipArriveWithPassenger(Hex hex)
+    {
+        foreach (Unit unit in hex.UnitsInHex)
+        {
+            if (unit.UnitType == UnitType.Naval)
+            {
+                NavalUnit ship = (NavalUnit)unit;
+                GameManager.instance.CheckPassengerArriving(ship, hex, ship.Faction);
+            }
+        }
+    }
+
+    private void SwapUnitMemberInTownToTheFront(List<Unit> unitList)
+    {
+        if (curLandUnit == null)
+            return;
+
+        int i = unitList.IndexOf(curLandUnit);
+
+        if (i == -1)
+            return;
+
+        Unit unit = unitList[i];
+
+        unitList.RemoveAt(i);
+        unitList.Insert(0, unit);
+    }
+
+    private void SwapUnitMemberInEuropeToTheFront(List<LandUnit> landUnitList)
+    {
+        if (curLandUnit == null)
+            return;
+
+        int i = landUnitList.IndexOf(curLandUnit);
+
+        if (i == -1)
+            return;
+
+        LandUnit landUnit = landUnitList[i];
+
+        landUnitList.RemoveAt(i);
+        landUnitList.Insert(0, landUnit);
+    }
+
+    private void MoveToTheFront()
+    {
+        if (inEurope)
+            SwapUnitMemberInEuropeToTheFront(EuropeManager.instance.LandUnitsInEurope);
+        else
+            SwapUnitMemberInTownToTheFront(GameManager.instance.CurTown.CurHex.UnitsInHex);
+    }
+
+    public void SetOrderForLandUnit(int i) //Map with Order Button
+    {
+        if (curLandUnit == null)
+            return;
+
+        switch (i)
+        {
+            case 0:
+                curLandUnit.UnitStatus = UnitStatus.None;
+                curUnitIcon.CheckStatusIcon();
+                break;
+            case 1:
+                curLandUnit.UnitStatus = UnitStatus.ToBoard;
+                curUnitIcon.CheckStatusIcon();
+                break;
+            case 2:
+                MoveToTheFront();
+                DestroyOldUnitDrag();
+
+                if (inEurope)
+                    SetupUnitDragInEuropePort();
+                else
+                {
+                    SetupUnitDragOutsideTown(GameManager.instance.CurTown.CurHex);
+                    SetupUnitDragWorkingInTerrain();
+                }
+                break;
+        }
+        ToggleOrderPanel(false);
+    }
+
+    public void ToggleTrainPanel(bool flag)
+    {
+        trainUnitPanel.SetActive(flag);
+    }
+
+    public void CreateUnitDragInEuropePort(int i) //Map with Train Each Unit Button
+    {
+        if (!GameManager.instance.CheckLandUnitPriceAndMoney(i))
+            return;
+
+        LandUnit landUnit = GameManager.instance.GenerateHiddenLandUnit(i);
+        EuropeManager.instance.LandUnitsInEurope.Add(landUnit);
+
+        //Hide unit's game object in map01
+        landUnit.gameObject.SetActive(false);
+
+        GameObject unitObj = Instantiate(unitDragPrefab, europePortUnitParent.transform);
+        waitingLandUnitsInEuropeIcons.Add(unitObj);
+
+        UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
+        unitDrag.UnitInit(landUnit);
+
+        GameManager.instance.PayUnitPrice(i);
+        UpdateMoneyEuropeText();
+        ToggleTrainPanel(false);
+    }
+
+    public void SetupUnitDragInEuropePort()
+    {
+        foreach (LandUnit unit in EuropeManager.instance.LandUnitsInEurope)
+        {
+            if (unit.UnitType == UnitType.Land)
+            {
+                if (unit.UnitStatus == UnitStatus.None || unit.UnitStatus == UnitStatus.ToBoard
+                    || unit.UnitStatus == UnitStatus.Hidden)
+                {
+                    GameObject unitObj = Instantiate(unitDragPrefab, europePortUnitParent.transform);
+                    waitingLandUnitsInEuropeIcons.Add(unitObj);
+
+                    UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
+                    unitDrag.UnitInit(unit);
+                    unitDrag.CheckStatusIcon();
+                }
+            }
+        }
     }
 }

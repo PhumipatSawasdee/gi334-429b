@@ -3,7 +3,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     [SerializeField]
     private Image unitImage;
@@ -18,6 +18,17 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     [SerializeField]
     private TerrainSlot terrainSlot;
+
+    [SerializeField]
+    private Image statusIcon;
+
+    [SerializeField]
+    private UIManager uiMgr;
+
+    void Awake()
+    {
+        uiMgr = UIManager.instance;
+    }
 
     public void UnitInit(LandUnit landUnit)
     {
@@ -59,5 +70,36 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     public void WorkAtNewTerrainSlot(TerrainSlot terrainSlot)
     {
         this.terrainSlot = terrainSlot;
+    }
+
+    public void CheckStatusIcon()
+    {
+        if (statusIcon == null)
+            return;
+
+        switch (landUnit.UnitStatus)
+        {
+            case UnitStatus.ToBoard:
+                statusIcon.gameObject.SetActive(true);
+                statusIcon.sprite = landUnit.StatusSpritesList[2];
+                break;
+            default:
+                statusIcon.gameObject.SetActive(false);
+                break;
+        }
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (landUnit.UnitStatus == UnitStatus.None || landUnit.UnitStatus == UnitStatus.ToBoard
+            || landUnit.UnitStatus == UnitStatus.Hidden)
+        {
+            if (eventData.button == PointerEventData.InputButton.Right)
+            {
+                uiMgr.CurLandUnit = landUnit;
+                uiMgr.CurUnitIcon = this;
+                uiMgr.ToggleOrderPanel(true);
+            }
+        }
     }
 }

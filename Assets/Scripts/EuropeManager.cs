@@ -25,6 +25,10 @@ public class EuropeManager : MonoBehaviour
     private NavalUnit curShip;
     public NavalUnit CurShip { get { return curShip; } set { curShip = value; } }
 
+    [SerializeField]
+    private List<LandUnit> landUnitsInEurope; //people waiting at the port
+    public List<LandUnit> LandUnitsInEurope { get { return landUnitsInEurope; } set { landUnitsInEurope = value; } }
+
     public static EuropeManager instance;
 
 
@@ -147,5 +151,26 @@ public class EuropeManager : MonoBehaviour
         shipsInEurope.Remove(ship);
 
         UIManager.instance.UpdateIconsFromEuropeToNewWorld();
+    }
+
+    public void CheckIfPassengerInEuropeReadyToBoardShip(NavalUnit ship)
+    {
+        List<LandUnit> unitsToRemove = new List<LandUnit>();
+
+        foreach (LandUnit landUnit in landUnitsInEurope)
+        {
+            if (landUnit.UnitType == UnitType.Land && landUnit.UnitStatus == UnitStatus.ToBoard)
+            {
+                if ((ship.Passengers.Count + ship.CargoList.Count) < ship.CargoHoldNum)
+                {
+                    landUnit.BoardingShip(ship);
+                    landUnit.gameObject.SetActive(false);
+                    unitsToRemove.Add(landUnit);
+                }
+            }
+        }
+
+        foreach (LandUnit unit in unitsToRemove)
+            landUnitsInEurope.Remove(unit);
     }
 }
