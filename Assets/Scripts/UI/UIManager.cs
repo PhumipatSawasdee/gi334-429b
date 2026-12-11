@@ -563,7 +563,7 @@ public class UIManager : MonoBehaviour
         DestroyShipIcons(allShipInEuropeIcons);
     }
 
-    public void SetupShipsInEurope(List<NavalUnit> ships)
+public void SetupShipsInEurope(List<NavalUnit> ships)
     {
         foreach (Unit unit in ships)
         {
@@ -573,7 +573,7 @@ public class UIManager : MonoBehaviour
                 allShipInEuropeIcons.Add(unitObj);
 
                 ShipInPort shipIcon = unitObj.GetComponent<ShipInPort>();
-                shipIcon.UnitInit((NavalUnit)unit, false);
+                shipIcon.UnitInit((NavalUnit)unit, true);
             }
         }
     }

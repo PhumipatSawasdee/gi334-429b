@@ -153,7 +153,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2060425163587903594
 Transform:
   m_ObjectHideFlags: 0
@@ -537,6 +537,10 @@ MonoBehaviour:
   specialHex: 0
   hexText: {fileID: 3611951649617357928}
   visible: 0
+  town: {fileID: 0}
+  unitsInHex: []
+  labor: {fileID: 0}
+  yieldId: -1
 --- !u!1 &8599433839825450864
 GameObject:
   m_ObjectHideFlags: 0
@@ -553,7 +557,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8785392637018873758
 Transform:
   m_ObjectHideFlags: 0

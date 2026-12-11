@@ -1034,7 +1034,7 @@ MonoBehaviour:
   m_fontSize: 35
   m_fontSizeBase: 35
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -3262,17 +3262,17 @@ MonoBehaviour:
   factionData:
   - {fileID: 11400000, guid: 6ce2a2f0ad0a56f47aa005dac7368e48, type: 2}
   - {fileID: 11400000, guid: 0c74438f9babed74f9874174254cc398, type: 2}
+  - {fileID: 11400000, guid: 588c9ee93fd87e141ae4a051ce3631ce, type: 2}
   - {fileID: 11400000, guid: e56814254895ff44aa614f54b45f0995, type: 2}
   - {fileID: 11400000, guid: 1234d288ad6d6654b8976bfc65145196, type: 2}
-  - {fileID: 11400000, guid: 588c9ee93fd87e141ae4a051ce3631ce, type: 2}
+  - {fileID: 11400000, guid: 960bd20d02f21fc40931e30613068c29, type: 2}
+  - {fileID: 11400000, guid: 5c82e4b89bdb66b4496860ce848eb0a4, type: 2}
+  - {fileID: 11400000, guid: 08ce229ab6868374b8055a7cb80c3822, type: 2}
   - {fileID: 11400000, guid: 3641d09350dc3334da79a0d5bb820dcb, type: 2}
   - {fileID: 11400000, guid: 737fdfbb0c3575749b930e6af8e6c1c0, type: 2}
   - {fileID: 11400000, guid: fdf9c52660d449843b75073479825b71, type: 2}
-  - {fileID: 11400000, guid: 26942f2b574a0c046abb73a3829d77b9, type: 2}
-  - {fileID: 11400000, guid: 08ce229ab6868374b8055a7cb80c3822, type: 2}
   - {fileID: 11400000, guid: 06aedadab030faa49babd72a301f865e, type: 2}
-  - {fileID: 11400000, guid: 960bd20d02f21fc40931e30613068c29, type: 2}
-  - {fileID: 11400000, guid: 5c82e4b89bdb66b4496860ce848eb0a4, type: 2}
+  - {fileID: 11400000, guid: 26942f2b574a0c046abb73a3829d77b9, type: 2}
   landUnitPrefab: {fileID: 7898132589406681553, guid: dc378e38dadb94c4a94f439674910586, type: 3}
   navalUnitPrefab: {fileID: 7898132589406681553, guid: 5f16ba62a2f26604b860be44287e3cfc, type: 3}
   townPrefab: {fileID: 7898132589406681553, guid: 546f5125501bcfd489f6fe0f59e139aa, type: 3}
@@ -4407,8 +4407,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1586950184}
         m_TargetAssemblyTypeName: DialogManager, Assembly-CSharp
-        m_MethodName: NoGoToEurope
-        m_Mode: 1
+        m_MethodName: ToggleArmyDialog
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4675,7 +4675,7 @@ MonoBehaviour:
   m_fontSize: 35
   m_fontSizeBase: 35
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -7961,6 +7961,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 5
       objectReference: {fileID: 0}
@@ -8775,6 +8779,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 9
@@ -17443,6 +17451,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 11
       objectReference: {fileID: 0}
@@ -17698,7 +17710,7 @@ MonoBehaviour:
   m_fontSize: 35
   m_fontSizeBase: 35
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -17836,6 +17848,7 @@ GameObject:
   - component: {fileID: 873483211}
   - component: {fileID: 873483213}
   - component: {fileID: 873483212}
+  - component: {fileID: 873483214}
   m_Layer: 5
   m_Name: OutboundPanel
   m_TagString: Untagged
@@ -17901,6 +17914,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 873483210}
   m_CullTransparentMesh: 1
+--- !u!114 &873483214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873483210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0211b3ce4e264c2418f64b44967e7ef9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToNewWorldSlot
+  EUMgr: {fileID: 0}
+  UIMgr: {fileID: 0}
 --- !u!1001 &874444682
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22419,10 +22446,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
+  m_fontSize: 18
   m_fontSizeBase: 35
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -23304,6 +23331,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 7
       objectReference: {fileID: 0}
@@ -24145,6 +24176,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 6
       objectReference: {fileID: 0}
@@ -24439,7 +24474,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1586950184}
         m_TargetAssemblyTypeName: DialogManager, Assembly-CSharp
-        m_MethodName: ToggleNavalDialog
+        m_MethodName: ToggleArmyDialog
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -26977,6 +27012,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 1
       objectReference: {fileID: 0}
@@ -27132,7 +27171,7 @@ MonoBehaviour:
   m_fontSize: 35
   m_fontSizeBase: 35
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -28492,7 +28531,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1586950184}
         m_TargetAssemblyTypeName: DialogManager, Assembly-CSharp
-        m_MethodName: YesGoToEurope
+        m_MethodName: LetsDeclarWarOnThem
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -29129,10 +29168,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
+  m_fontSize: 32.85
   m_fontSizeBase: 35
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -31356,6 +31395,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 3
       objectReference: {fileID: 0}
@@ -33088,7 +33131,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1682296650
 RectTransform:
   m_ObjectHideFlags: 0
@@ -36670,7 +36713,7 @@ MonoBehaviour:
   m_fontSize: 35
   m_fontSizeBase: 35
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -37739,6 +37782,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 8
       objectReference: {fileID: 0}
@@ -38613,6 +38660,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 12
       objectReference: {fileID: 0}
@@ -39302,6 +39353,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 4
@@ -41006,6 +41061,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 2
       objectReference: {fileID: 0}
@@ -42148,6 +42207,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
     - target: {fileID: 3087668286978197973, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -42221,6 +42284,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 278642821}
     m_Modifications:
+    - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
+      propertyPath: money
+      value: 10000
+      objectReference: {fileID: 0}
     - target: {fileID: 2320264448338419992, guid: 7a0b824421ed95e428155cc83ff78dc6, type: 3}
       propertyPath: nation
       value: 10

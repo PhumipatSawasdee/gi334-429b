@@ -397,7 +397,7 @@ public class GameManager : MonoBehaviour
                 curUnit.gameObject.SetActive(false);
         }
 
-        if (unit.UnitType == UnitType.Land && unit.UnitStatus != UnitStatus.WorkInField)
+        if (unit.UnitType == UnitType.Land && unit.UnitStatus != UnitStatus.WorkInField && unit.UnitStatus != UnitStatus.Hidden)
         {
             unit.gameObject.SetActive(true);
             unit.SetUnitToFrontLayerOrder();
@@ -466,6 +466,9 @@ public class GameManager : MonoBehaviour
 
             GeneratePassengerUnit(factions[i], firstShip.CurHex, 1, false, firstShip); //Veteran Soldiers
             GeneratePassengerUnit(factions[i], firstShip.CurHex, 2, false, firstShip); //Hardy Pioneers
+            GeneratePassengerUnit(factions[i], firstShip.CurHex, 2, false, firstShip); //Hardy Pioneers
+            GeneratePassengerUnit(factions[i], firstShip.CurHex, 6, false, firstShip);
+            GeneratePassengerUnit(factions[i], firstShip.CurHex, 7, false, firstShip);
         }
     }
 
@@ -484,16 +487,28 @@ public class GameManager : MonoBehaviour
             return -1;
     }
 
-    private void SelectNextPlayerUnit()
+private void SelectNextPlayerUnit()
     {
+        int count = playerFaction.Units.Count;
+        if (count == 0)
+            return;
+
         int i = FindIndexOfCurUnit();
-        i++;
 
-        if (i >= playerFaction.Units.Count)
-            i = 0;
+        for (int n = 0; n < count; n++)
+        {
+            i++;
+            if (i >= count)
+                i = 0;
 
-        SelectPlayerUnit(playerFaction.Units[i]);
-        //CameraController.instance.MoveCamera(curUnit.transform.position);
+            Unit next = playerFaction.Units[i];
+
+            if (next.UnitStatus == UnitStatus.Hidden)
+                continue;
+
+            SelectPlayerUnit(next);
+            return;
+        }
     }
 
     public void GenerateTown(Faction faction, Hex curHex)
