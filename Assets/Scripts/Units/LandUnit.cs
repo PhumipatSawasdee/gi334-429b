@@ -221,6 +221,19 @@ public class LandUnit : Unit
         unitStatus = UnitStatus.OnBoard;
     }
 
+    public void DisembarkTo(Hex landHex)
+    {
+        if (transportShip != null)
+            MakeLandFall();
+
+        gameObject.SetActive(true);
+        SetupPosition(landHex);
+        transform.position = landHex.transform.position;
+        landHex.UnitsInHex.Add(this);
+        ChangeStatusIcon();
+    }
+
+
     protected override void StayOnHex(Hex hex)
     {
         base.StayOnHex(hex);

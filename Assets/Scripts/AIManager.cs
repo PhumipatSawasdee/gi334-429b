@@ -51,6 +51,13 @@ public class AIManager : MonoBehaviour
                 AutoMoveToHex(unit);
 
                 yield return new WaitForSeconds(0.1f);
+
+                float waited = 0f;
+                while (unit.IsMoving && waited < 5f)
+                {
+                    waited += Time.deltaTime;
+                    yield return null;
+                }
             }
         }
 

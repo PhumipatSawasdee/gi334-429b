@@ -92,7 +92,17 @@ public class NavalUnit : Unit
             gameMgr.CheckIfFoundNewLand(hex);
 
         if (destinationHex != null)
-            CheckMoveToDestination();
+        {
+            if (HexCalculator.GetHexAround(gameMgr.AllHexes, hex).Contains(destinationHex))
+            {
+                if (faction != gameMgr.PlayerFaction)
+                    DisembarkPassengers(destinationHex);
+
+                destinationHex = null; //stop chasing it
+            }
+            else
+                CheckMoveToDestination();
+        }
     }
 
     public int AddCargo(int id, Cargo newCargo)
@@ -119,5 +129,14 @@ public class NavalUnit : Unit
         }
         //Debug.Log("Added Cargo");
         return newCargo.Quantity;
+    }
+
+
+    private void DisembarkPassengers(Hex landHex)
+    {
+        foreach (LandUnit passenger in new List<LandUnit>(passengers))
+            passenger.DisembarkTo(landHex);
+
+        passengers.Clear();
     }
 }
