@@ -535,7 +535,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00076530076}
+  m_AnchoredPosition: {x: 0, y: 0.0002377246}
   m_SizeDelta: {x: 0, y: 715}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &225313040
@@ -1142,15 +1142,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectNation
   leaderSprites:
-  - {fileID: 4508183568386362813, guid: 125445306166fab4e92a807f2adc56b8, type: 3}
-  - {fileID: 2525498026738868194, guid: f099735dd33a1c24aa3b3244a404f7b7, type: 3}
-  - {fileID: -5451297887548763859, guid: ec29844d0bc06c4449a6b9fc7c0cc0e3, type: 3}
-  - {fileID: 5173030122536664194, guid: f019a755222ee714594f6ee61c3f1872, type: 3}
-  - {fileID: -8457773307670263707, guid: 5f81075413fd9f74b978555df4d7f235, type: 3}
+  - {fileID: 21300000, guid: 125445306166fab4e92a807f2adc56b8, type: 3}
+  - {fileID: 21300000, guid: f099735dd33a1c24aa3b3244a404f7b7, type: 3}
+  - {fileID: 21300000, guid: ec29844d0bc06c4449a6b9fc7c0cc0e3, type: 3}
+  - {fileID: 21300000, guid: f019a755222ee714594f6ee61c3f1872, type: 3}
+  - {fileID: 21300000, guid: 5f81075413fd9f74b978555df4d7f235, type: 3}
   leaderImage: {fileID: 1429791132}
   nextScene: Map01
   index: 0
-  blackPanel: {fileID: 0}
+  blackPanel: {fileID: 1259908586}
   panels:
   - {fileID: 878085589}
   - {fileID: 738550019}
@@ -2349,8 +2349,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1336971216, guid: 541f887a141cf6e44896799b47a80b01, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 175851692954255560, guid: 3b2035d47d2ef9b4b9170b1f6a694a4e, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -2593,8 +2593,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -14169143, guid: 6d886eed8a110d04fa0a8fb4f063e388, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 175851692954255560, guid: 3b2035d47d2ef9b4b9170b1f6a694a4e, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -4737,7 +4737,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1321513852}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.999997
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

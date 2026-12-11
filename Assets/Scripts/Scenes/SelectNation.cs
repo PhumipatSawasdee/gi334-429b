@@ -34,6 +34,7 @@ public class SelectNation : MonoBehaviour
     public void StartGame()
     {
         SceneManager.LoadScene(nextScene);
+        AudioManager.instance.PlayBGM(1);
     }
 
     public void ShowKingsCommand()
