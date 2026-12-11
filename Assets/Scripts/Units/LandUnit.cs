@@ -148,6 +148,7 @@ public class LandUnit : Unit
             unitStatus = UnitStatus.Clearing;
             toolsNum -= 20;
             ChangeStatusIcon();
+            AudioManager.instance.PlaySFX(0);
         }
     }
 
@@ -183,6 +184,7 @@ public class LandUnit : Unit
             unitStatus = UnitStatus.Building;
             toolsNum -= 20;
             ChangeStatusIcon();
+            AudioManager.instance.PlaySFX(2);
         }
     }
 
@@ -195,11 +197,15 @@ public class LandUnit : Unit
             base.PrepareMoveToHex(targetHex);
 
             if (unitStatus == UnitStatus.OnBoard)
+            {
                 MakeLandFall();
+                AudioManager.instance.PlaySFX(0);
+            }
         }
         else if (gameMgr.CheckIfHexHasOurShipToBoard(targetHex))
         {
             base.PrepareMoveToHex(targetHex);
+            AudioManager.instance.PlaySFX(0);
         }
         else
         {
